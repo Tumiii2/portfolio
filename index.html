@@ -97,7 +97,7 @@
 
       <section class="about-section">
         <div class="about container fade-in-section">
-          <h3>About</h3>
+          <h3 class="section-title">About</h3>
           <div class="about-text">
             <p>
               I'm a Computer Science graduate focused on frontend development
@@ -105,24 +105,23 @@
               that balance thoughtful design, usability, and solid frontend
               implementation.
             </p>
-          </div>
-          <h3 class="skills-heading">Skills</h3>
-          <div class="skills">
-            <span>HTML</span>
-            <span>CSS</span>
-            <span>JavaScript</span>
-            <span>Figma</span>
-            <span>Responsive design</span>
-            <span>Git &amp; GitHub</span>
-            <span>API integration</span>
-            <span>React</span>
+            <div class="skills">
+              <span>HTML</span>
+              <span>CSS</span>
+              <span>JavaScript</span>
+              <span>Figma</span>
+              <span>Responsive design</span>
+              <span>Git &amp; GitHub</span>
+              <span>API integration</span>
+              <span>React</span>
+            </div>
           </div>
         </div>
       </section>
 
       <section class="project-section" id="projects">
         <div class="container fade-in-section">
-          <h3>Projects</h3>
+          <h3 class="section-title">Projects</h3>
           <div class="project-grid">
             <article class="project-card project-teamup">
               <div class="project-preview">
@@ -135,12 +134,12 @@
                   work on projects together. I led the frontend as team lead
                   and integrated the backend APIs.
                 </p>
-                <div class="project-bottom-row">
-                  <div class="project-tags">
-                    <span>Team lead</span>
-                    <span>API integration</span>
-                    <span>Figma to code</span>
-                  </div>
+                <div class="project-tags">
+                  <span>Team lead</span>
+                  <span>API integration</span>
+                  <span>Figma to code</span>
+                </div>
+                <div class="project-link-row">
                   <a
                     class="project-link"
                     href="#"
@@ -155,7 +154,7 @@
 
             <article class="project-card project-campusnest">
               <div class="project-preview">
-                <i class="ph ph-house-line" aria-hidden="true"></i>
+                <i class="ph ph-buildings" aria-hidden="true"></i>
               </div>
               <div class="project-card-content">
                 <h4>CampusNest</h4>
@@ -163,11 +162,11 @@
                   A responsive app helping students find off-campus housing,
                   built with a team from the original design.
                 </p>
-                <div class="project-bottom-row">
-                  <div class="project-tags">
-                    <span>Frontend</span>
-                    <span>Teamwork</span>
-                  </div>
+                <div class="project-tags">
+                  <span>Frontend</span>
+                  <span>Teamwork</span>
+                </div>
+                <div class="project-link-row">
                   <a
                     class="project-link"
                     href="https://campusnest-web-app.netlify.app/"
@@ -182,7 +181,7 @@
 
             <article class="project-card project-pastry">
               <div class="project-preview">
-                <i class="ph ph-cake" aria-hidden="true"></i>
+                <i class="ph ph-cookie" aria-hidden="true"></i>
               </div>
               <div class="project-card-content">
                 <h4>Pastry Perfection</h4>
@@ -190,13 +189,13 @@
                   A responsive bakery product page designed in Figma and built
                   with HTML, CSS, and JavaScript.
                 </p>
-                <div class="project-bottom-row">
-                  <div class="project-tags">
-                    <span>HTML</span>
-                    <span>CSS</span>
-                    <span>JavaScript</span>
-                    <span>Figma</span>
-                  </div>
+                <div class="project-tags">
+                  <span>HTML</span>
+                  <span>CSS</span>
+                  <span>JavaScript</span>
+                  <span>Figma</span>
+                </div>
+                <div class="project-link-row">
                   <a
                     class="project-link"
                     href="https://tumiii2.github.io/pastry-perfection/"
@@ -213,9 +212,8 @@
       </section>
 
       <section class="experience-section">
-        <div class="container fade-in-section">
-          <h3>Experience</h3>
-
+        <div class="experience-layout container fade-in-section">
+          <h3 class="section-title">Experience</h3>
           <div class="experience-grid">
             <article class="experience-item">
               <div class="experience-role">
@@ -250,76 +248,54 @@
       <section class="contact-container" id="contact">
         <div class="container fade-in-section">
           <div class="contact-section">
-            <h4>Contact</h4>
-            <h1>Let's build something together</h1>
-            <p>
-              I'm open to junior front-end roles and collaborations — let's
-              talk.
-            </p>
-            <a href="mailto:obasolaeniola20@gmail.com" class="btn-send">
-              <i class="ph ph-envelope-simple"></i>
-              Send a message
-            </a>
-          </div>
-
-          <div class="handles">
-            <a
-              class="socials"
-              href="https://www.linkedin.com/in/eniola-obasola"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <i class="ph ph-linkedin-logo" aria-hidden="true"></i>
-              <span>LinkedIn</span>
-            </a>
-            <a
-              class="socials"
-              href="https://github.com/Tumiii2"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <i class="ph ph-github-logo" aria-hidden="true"></i>
-              <span>GitHub</span>
-            </a>
+            <div class="contact-copy">
+              <h1 class="section-title section-title--light">
+                Let's build something together
+              </h1>
+              <p>
+                I'm open to junior front-end roles and collaborations — let's
+                talk.
+              </p>
+            </div>
+            <div class="handles">
+              <a href="mailto:obasolaeniola20@gmail.com" class="btn-send">
+                <i class="ph ph-envelope-simple" aria-hidden="true"></i>
+                Send a message
+              </a>
+              <a
+                class="socials"
+                href="https://www.linkedin.com/in/eniola-obasola"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <i class="ph ph-linkedin-logo" aria-hidden="true"></i>
+                <span>LinkedIn</span>
+              </a>
+              <a
+                class="socials"
+                href="https://github.com/Tumiii2"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <i class="ph ph-github-logo" aria-hidden="true"></i>
+                <span>GitHub</span>
+              </a>
+            </div>
           </div>
         </div>
       </section>
     </main>
 
     <footer class="footer-container">
-      <div class="footer-section">
-        <p class="logo">
-          <span class="bracket">&lt;</span>Eniola<span class="bracket"
-            >/&gt;</span
-          >
-        </p>
-
-        <p class="tagline">Frontend developer & UI/UX designer</p>
-
-        <div class="footer-icons">
-          <a
-            href="https://www.linkedin.com/in/eniola-obasola"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="LinkedIn"
-          >
-            <i class="ph ph-linkedin-logo"></i>
-          </a>
-
-          <a
-            href="https://github.com/Tumiii2"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="GitHub"
-          >
-            <i class="ph ph-github-logo"></i>
-          </a>
-
-          <a href="mailto:obasolaeniola20@gmail.com" aria-label="Email">
-            <i class="ph ph-envelope-simple"></i>
-          </a>
+      <div class="container footer-section">
+        <div class="footer-brand">
+          <p class="logo">
+            <span class="bracket">&lt;</span>Eniola<span class="bracket"
+              >/&gt;</span
+            >
+          </p>
+          <p class="tagline">Frontend developer & UI/UX designer</p>
         </div>
-
         <p class="copyright">
           <span class="status-dot"></span>
           Available for work · © 2026 Eniola Obasola
