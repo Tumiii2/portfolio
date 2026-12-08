@@ -446,33 +446,51 @@ body {
   color: var(--surface-white);
 }
 
-.about-text {
-  display: flex;
-  flex-direction: column;
-  gap: 28px;
+.about-content {
+  max-width: 720px;
 }
 
-.about-text p {
-  max-width: 720px;
-  margin: 0;
+.about-content > p {
+  margin: 0 0 36px;
+  color: var(--text-body);
   font-size: 19px;
   font-weight: 400;
   line-height: 1.7;
   letter-spacing: normal;
 }
 
-.skills {
+.about-focus {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+}
+
+.about-focus-item {
+  border-top: 1px solid var(--primary-border);
+  padding-top: 16px;
+}
+
+.about-focus-item h4 {
+  margin: 0;
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.about-focus-skills {
   display: flex;
-  flex-wrap: wrap;
-  gap: 12px 32px;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.about-focus-skills span {
   color: var(--text-body);
   font-size: 16px;
   font-weight: 500;
-}
-
-.skills span {
-  padding-bottom: 4px;
-  border-bottom: 1px solid var(--primary-border);
+  line-height: 1.5;
 }
 
 /* =========================================================
@@ -930,6 +948,11 @@ body {
     gap: 20px;
   }
 
+  .about-focus {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
   .about-section,
   .project-section,
   .experience-section,
@@ -1027,10 +1050,6 @@ body {
 
   .about > h3 {
     padding-bottom: 0;
-  }
-
-  .about-text {
-    gap: 20px;
   }
 
   /* =========================
