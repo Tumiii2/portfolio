@@ -1085,3 +1085,149 @@ body {
   }
 
 }
+
+.nav-bar.scrolled {
+  box-shadow: 0 6px 24px rgba(var(--shadow-rgb), 0.1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-text {
+    animation: none;
+  }
+
+  .hero-text > .hero-intro,
+  .hero-text > h1,
+  .hero-text > p,
+  .hero-text > .hero-buttons,
+  .hero-text > .hero-status {
+    animation: heroTextIn 0.65s ease both;
+  }
+
+  .hero-text > h1 {
+    animation-delay: 0.12s;
+  }
+
+  .hero-text > p {
+    animation-delay: 0.24s;
+  }
+
+  .hero-text > .hero-buttons {
+    animation-delay: 0.36s;
+  }
+
+  .hero-text > .hero-status {
+    animation-delay: 0.48s;
+  }
+
+  .status-dot {
+    position: relative;
+  }
+
+  .status-dot::after {
+    position: absolute;
+    inset: 0;
+    border: 1px solid rgba(34, 197, 94, 0.7);
+    border-radius: 50%;
+    content: "";
+    animation: statusPulse 2s ease-out infinite;
+  }
+
+  .project-card,
+  .about-focus-item {
+    opacity: 0;
+  }
+
+  .project-card {
+    transition:
+      opacity 0.5s ease,
+      transform 0.25s ease,
+      box-shadow 0.25s ease;
+  }
+
+  .about-focus-item {
+    transition: opacity 0.5s ease;
+  }
+
+  .fade-in-section.visible .project-card,
+  .fade-in-section.visible .about-focus-item {
+    opacity: 1;
+  }
+
+  .project-card:nth-child(2) {
+    transition-delay: 0.1s, 0s, 0s;
+  }
+
+  .project-card:nth-child(3) {
+    transition-delay: 0.2s, 0s, 0s;
+  }
+
+  .about-focus-item:nth-child(2) {
+    transition-delay: 0.1s;
+  }
+
+  .about-focus-item:nth-child(3) {
+    transition-delay: 0.2s;
+  }
+
+  .project-preview img {
+    transition: transform 0.4s ease;
+  }
+
+  .project-card:hover .project-preview img {
+    transform: scale(1.04);
+  }
+
+  .project-link span {
+    display: inline-block;
+    transition: transform 0.2s ease;
+  }
+
+  .project-link:hover span {
+    transform: translateX(4px);
+  }
+
+  .btn-1:active,
+  .btn-2:active {
+    transform: translateY(0) scale(0.98);
+  }
+
+  @media (min-width: 801px) {
+    .about-focus-skills span {
+      transition:
+        color 0.2s ease,
+        transform 0.2s ease;
+    }
+
+    .about-focus-skills span:hover {
+      transform: translateX(4px);
+      color: var(--primary);
+    }
+  }
+
+  @keyframes statusPulse {
+    from {
+      opacity: 0.7;
+      transform: scale(1);
+    }
+
+    to {
+      opacity: 0;
+      transform: scale(3);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .fade-in-section,
+  .hero-visual {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
