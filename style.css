@@ -213,7 +213,7 @@ body {
 
 .hero-section {
   display: grid;
-  grid-template-columns: 1.25fr 1fr;
+  grid-template-columns: minmax(0, 1.25fr) minmax(380px, 1fr);
   align-items: center;
   gap: 48px;
   min-height: auto;
@@ -300,12 +300,24 @@ body {
 
 .hero-visual {
   position: relative;
-  width: 300px;
-  height: 300px;
+  width: 380px;
+  height: 380px;
   justify-self: center;
   animation: heroVisualIn 0.9s ease forwards;
   animation-delay: 0.15s;
   opacity: 0;
+}
+
+.hero-visual::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  top: 20px;
+  left: 20px;
+  width: 380px;
+  height: 380px;
+  border-radius: 50%;
+  background-color: var(--primary-tint);
 }
 
 .hero-image {
@@ -313,13 +325,45 @@ body {
   z-index: 1;
   top: 0;
   left: 0;
-  width: 300px;
-  height: 300px;
+  width: 380px;
+  height: 380px;
   overflow: hidden;
   border: 1px solid var(--primary-border);
   border-radius: 50%;
   background-color: var(--surface-muted);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+}
+
+.hero-chip {
+  position: absolute;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border: 1px solid var(--primary-border);
+  border-radius: 999px;
+  background-color: var(--surface-white);
+  box-shadow: 0 6px 18px rgba(var(--shadow-rgb), 0.1);
+  color: var(--primary-dark);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.hero-chip-status {
+  top: 24px;
+  right: -20px;
+}
+
+.hero-chip-skills {
+  bottom: 20px;
+  left: -24px;
+}
+
+.hero-chip .status-dot {
+  flex: 0 0 8px;
+  margin-right: 0;
 }
 
 .hero-image img {
@@ -459,6 +503,34 @@ body {
   letter-spacing: normal;
 }
 
+@media (min-width: 801px) {
+  .about-content > p {
+    margin-bottom: 44px;
+  }
+
+  .about-focus-skills {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .about-focus-skills span {
+    padding: 6px 14px;
+    border: 1px solid var(--primary-border);
+    border-radius: 999px;
+    background-color: var(--primary-tint);
+    color: var(--primary-dark);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.5;
+    transition: background-color 0.2s ease;
+  }
+
+  .about-focus-skills span:hover {
+    background-color: var(--primary-tint-hover);
+  }
+}
+
 .about-focus {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -539,52 +611,23 @@ body {
 }
 
 .project-preview {
-  display: grid;
-  height: 200px;
-  flex: 0 0 200px;
-  place-items: center;
-}
-
-.project-teamup .project-preview {
+  display: block;
+  width: 100%;
+  aspect-ratio: 11 / 5;
+  flex: 0 0 auto;
+  overflow: hidden;
+  border: 1px solid var(--primary-border);
+  border-radius: 16px 16px 0 0;
   background-color: #ECEBF5;
+  box-shadow: 0 2px 8px rgba(var(--shadow-rgb), 0.06);
 }
 
-.project-campusnest .project-preview {
-  background-color: #E7EFEE;
-}
-
-.project-pastry .project-preview {
-  background-color: #F1ECE6;
-}
-
-.project-preview i {
-  color: var(--primary);
-  font-size: 56px;
-}
-
-.pastry-wordmark {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-}
-
-.pastry-wordmark-name {
-  color: #7A4A2B;
-  font-family: "Playfair Display", serif;
-  font-size: 34px;
-  font-style: italic;
-  font-weight: 700;
-  line-height: 1.1;
-}
-
-.pastry-wordmark small {
-  margin-top: 10px;
-  color: #9A7B64;
-  font-family: "Inter", sans-serif;
-  font-size: 12px;
-  letter-spacing: 1.2px;
-  text-transform: uppercase;
+.project-preview img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
 }
 
 .project-card-content {
@@ -596,7 +639,7 @@ body {
 
 .project-card h4 {
   margin: 0 0 10px;
-  color: var(--primary);
+  color: #1A1740;
   font-size: 22px;
   font-weight: 700;
 }
@@ -889,6 +932,12 @@ body {
   }
 }
 
+@media (min-width: 801px) and (max-width: 870px) {
+  .hero-buttons {
+    flex-wrap: wrap;
+  }
+}
+
 @media (max-width: 800px) {
   .hero-section {
     grid-template-columns: 1fr;
@@ -901,6 +950,11 @@ body {
     width: 76px;
     height: 76px;
     justify-self: start;
+  }
+
+  .hero-visual::before,
+  .hero-chip {
+    display: none;
   }
 
   .hero-intro::before {
